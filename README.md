@@ -47,7 +47,7 @@ Click **Build**.
 
 `git clone https://github.com/ap0ff/HotKitObfuscate.git`
 
-`cd HotKitObfuscate`
+`cd HotKit-Obfuscate-main`
 
 `pip install -r requirements.txt`
 
