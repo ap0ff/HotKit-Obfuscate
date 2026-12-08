@@ -39,8 +39,13 @@ Select:
 `payload.py`
 
 Choose an output folder.
+## How to Run IT
 
 Click **Build**.
+
+cmd 
+git clone 
+pip install -r requirements.txt
 
 HotKit creates:
 
