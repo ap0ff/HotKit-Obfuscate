@@ -39,15 +39,19 @@ Select:
 `payload.py`
 
 Choose an output folder.
-## How to Run IT
+## How to Run It
 
 Click **Build**.
 
-cmd 
-git clone https://github.com/ap0ff/HotKitObfuscate.git
-cd HotKitObfuscate
-pip install -r requirements.txt
-py main.py 
+`cmd `
+
+`git clone https://github.com/ap0ff/HotKitObfuscate.git`
+
+`cd HotKitObfuscate`
+
+`pip install -r requirements.txt`
+
+`py main.py `
 
 
 HotKit creates:
