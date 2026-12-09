@@ -1,63 +1,61 @@
-# HotKitObfuscate
-اداه تشفير اكواد بايثون 
+# HotKit Obfuscate
 
+A small Windows-friendly desktop tool that wraps a Python file in a compressed loader. The generated file can be run with Python and will execute the original program.
 
+> **Important:** This is simple obfuscation, not encryption. Anyone with the generated file can recover the source. Do not use it to hide passwords, API keys, or other secrets. Running the generated file runs the original program, so only use it with code you trust.
 
-<img width="400" height="250" alt="image" src="https://github.com/user-attachments/assets/b37d7c99-5283-494c-bfb2-f01f30dc1e3a" />
+## 1. Install Python
 
-## What does it do?
+1. Download Python 3.10 or newer from [python.org/downloads](https://www.python.org/downloads/).
+2. Run the installer. On the first screen, check **Add python.exe to PATH**, then choose **Install Now**.
+3. Open a new PowerShell window and check the installation:
 
-1. You select a Python `.py` file
-2. It compresses and encodes the source code
-3. It generates an extractor containing the encoded code
-4. The extractor splits the code into multiple temporary files at runtime
-5. It reconstructs and executes the original Python code
-6. Temporary files are removed after execution
-<img width="807" height="405" alt="image" src="https://github.com/user-attachments/assets/532c81bb-ac10-4ffc-8676-f3bde473eb3f" />
+   ```powershell
+   py --version
+   ```
 
-## Features
+   You should see Python 3.10 or a newer version. If the `py` command is unavailable, try `python --version`.
 
-- Simple PyQt5 interface
-- Python file browser
-- Code compression and Base64 encoding
-- XOR-based transformation
-- Runtime code reconstruction
-- SHA-256 hash check
-- Automatic cleanup of temporary files
-- Minimal dark-themed UI
+## 2. Download HotKit
 
-## How to use
+On the GitHub page, choose **Code → Download ZIP**, then extract the ZIP file. Open the extracted `HotKit-Obfuscate` folder in File Explorer. Click the address bar, type `powershell`, and press Enter to open a terminal in that folder.
 
-Select your `.py` file using **Browse**, choose an output directory, then click **Build**.
+## 3. Install the required package
 
-The tool generates a `main.py` extractor containing the processed source code.
+Copy these commands into PowerShell:
 
-## Example
+```powershell
+py -m venv .venv
+\.venv\Scripts\python.exe -m pip install --upgrade pip
+\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-Select:
+Using the environment's Python directly avoids changing PowerShell's script settings.
 
-`payload.py`
+## 4. Start the app
 
-Choose an output folder.
-## How to Run It
+From the same folder, run:
 
-Click **Build**.
+```powershell
+\.venv\Scripts\python.exe main.py
+```
 
-WIN+R 
+## 5. Create an obfuscated copy
 
-`cmd `
+1. Click **Browse…** and select the `.py` file you want to process.
+2. HotKit suggests a new output filename ending in `_obfuscated.py`. Choose another location with **Save as…** if you want.
+3. Click **Create obfuscated copy**.
+4. The generated file is saved at the output path shown in the app. Run it with `py path\to\your_file_obfuscated.py`.
 
-`git clone https://github.com/ap0ff/HotKitObfuscate.git`
+Keep your original file. The output is a wrapper that reconstructs and executes the selected source; it does not turn a Python program into a standalone app.
 
-`cd HotKitObfuscate`
+## Troubleshooting
 
-`pip install -r requirements.txt`
+- **`py` is not recognized:** install Python from python.org and reopen PowerShell. You can try `python` instead of `py` in the commands.
+- **`No module named PyQt5`:** install the dependencies again with `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
+- **The app opens and closes immediately:** run it from PowerShell with `py main.py` so any error remains visible.
 
-`py main.py `
+## Project files
 
-
-## HotKit creates:
-
-`main.py`
-
-Running the generated file reconstructs and executes the original Python source.
+- `main.py` — desktop application
+- `requirements.txt` — Python package required by the app
