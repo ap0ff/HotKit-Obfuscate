@@ -43,11 +43,13 @@ Choose an output folder.
 
 Click **Build**.
 
+WIN+R 
+
 `cmd `
 
 `git clone https://github.com/ap0ff/HotKitObfuscate.git`
 
-`cd HotKit-Obfuscate-main`
+`cd HotKitObfuscate`
 
 `pip install -r requirements.txt`
 
